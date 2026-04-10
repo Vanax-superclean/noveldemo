@@ -1,0 +1,184 @@
+/* General Styling */
+body {
+    background-color: #2c2c2c; /* Dark background to make the page pop */
+    font-family: "Georgia", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+/* The Book Page */
+.book-container {
+    width: 90%;
+    max-width: 600px;
+    background-color: #fdf6e3; /* Parchment color */
+    padding: 40px;
+    box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.2);
+    border: 1px solid #d3c6a8;
+    position: relative;
+}
+
+/* Page Elements */
+header {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.page-number {
+    font-weight: bold;
+    border-bottom: 2px solid #b22222; /* Crimson accent */
+}
+
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    text-transform: uppercase;
+    color: #b22222;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.story-content p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+/* Choice Section */
+.choices {
+    margin-top: 40px;
+    border-top: 2px dashed #d3c6a8;
+    padding-top: 20px;
+}
+
+.instruction {
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.choice-btn {
+    display: block;
+    background-color: #b22222;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.choice-btn:hover {
+    background-color: #8b0000;
+    transform: translateY(-2px);
+}
+
+/* Cover Page Specifics */
+.cover-page {
+    text-align: center;
+    border: 8px double #b22222; /* Classic book-style double border */
+    padding: 20px;
+}
+
+.cover-border {
+    border: 2px solid #b22222;
+    padding: 30px;
+    height: 100%;
+}
+
+.series-title {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.book-title {
+    font-size: 3rem;
+    line-height: 1;
+    margin-top: 0;
+    margin-bottom: 40px;
+    color: #b22222;
+}
+
+/* --- UPDATED CSS (Image Dictates Dimensions) --- */
+
+/* The Illustration Box Container */
+.illustration-box {
+    width: 100%; /* Take up all available horizontal space up to max-width */
+    
+    /* Crucial Change: We REMOVE the fixed height: 350px;
+       If we kept a fixed height, the container would be a different 
+       shape than the image, causing gaps (since contain won't stretch). */
+    height: auto; 
+    
+    /* Use max-width/max-height to set the boundary limits. */
+    /* If the image is naturally 1000px wide, it will shrink to 600px.
+       If the image is naturally 400px wide, it will display at 400px (and center). */
+    max-width: 600px; /* Adjust this to control the overall scale on the page */
+    max-height: 500px; /* Optional: Adjust this to set a strict vertical limit */
+    
+    /* Centers the container horizontally on the page */
+    margin: 0 auto 40px auto; 
+    
+    background-color: #eee8d5; /* Background for gaps if boundaries are hit */
+    border: 2px solid #333; /* The dark border from the original design */
+    
+    /* Layout properties to center the image if it hits a max boundary */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Important for crisp edges at the border */
+}
+
+/* The actual image element inside the box */
+.cover-image {
+    /* These force the image to fit *inside* the container, respecting
+       both max-width and max-height. */
+    max-width: 100%;
+    max-height: 100%;
+    
+    /* Essential change: This property ensures the entire image is 
+       always visible, scaled down (or up, though unlikely with contain)
+       until it fits within the box boundaries without cropping. */
+    object-fit: contain;
+    
+    /* Ensures the image is rendered cleanly */
+    object-position: center; 
+    
+    /* Helps prevent any accidental stretching in older browsers */
+    width: auto;
+    height: auto;
+}
+/* You should also remove the .placeholder-text styles from your file */
+
+.placeholder-text {
+    font-style: italic;
+    color: #888;
+}
+
+.author-credit {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    border-top: 1px solid #d3c6a8;
+    display: inline-block;
+    padding-top: 10px;
+}
+
+.start-btn {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
